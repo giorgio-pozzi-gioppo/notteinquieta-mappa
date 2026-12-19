@@ -116,11 +116,11 @@ h1 {
 
 .social-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   width: max-content;
   max-width: 100%;
-  gap: 10px;
-  margin-top: 24px;
+  gap: 6px;
+  margin: 12px auto 0;
 }
 
 .social-row a,
@@ -137,6 +137,38 @@ h1 {
   font-size: 0.9rem;
   font-weight: 650;
   text-decoration: none;
+}
+
+.social-row a {
+  min-width: 0;
+  min-height: 38px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  line-height: 1.15;
+}
+
+.social-handle {
+  max-width: 100%;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.social-row .social-highlight {
+  position: relative;
+  border-color: transparent;
+  background: rgba(217, 172, 90, 0.15);
+  color: #fff;
+}
+
+.social-highlight::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgba(217, 172, 90, 0.65);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .link-list {
@@ -169,6 +201,10 @@ h1 {
 
 .link-thumb-round {
   border-radius: 50%;
+}
+
+.link-thumb-mirlo {
+  filter: brightness(0.56) contrast(9);
 }
 
 .link-copy {
@@ -259,6 +295,47 @@ h1 {
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.38;
+}
+
+.ongoing-status,
+.archive-format,
+.ongoing-thumb {
+  color: #ffe4ad;
+}
+
+.ongoing-thumb {
+  position: relative;
+}
+
+.ongoing-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ongoing-status {
+  display: inline-block;
+  margin-inline-start: 0.35em;
+  font-size: 0.76em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ongoing-status,
+  .archive-format,
+  .social-highlight::after,
+  .ongoing-thumb::after {
+    animation: ongoing-pulse 4s ease-in-out infinite;
+  }
+}
+
+@keyframes ongoing-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
 }
 
 .arrow {
@@ -354,6 +431,7 @@ h1 {
   }
 
   .social-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
 
